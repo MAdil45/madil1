@@ -1,8 +1,10 @@
 # Website design handoff · December 12, 2026
 
-## Next session — Contacts
+## Home overview and featured work · December 13
 
-Open `index.html#contacts`. The current panel has a short invitation for research questions and collaborations and a link to Muhammad Adil’s University of Vermont email address. Start the next chat by reviewing this panel on desktop and mobile alongside About, Research, and Projects. The Contacts layout and any additional contact methods are still to be decided. The website repository is [MAdil45/madil1](https://github.com/MAdil45/madil1).
+Open `index.html` for the portrait, introduction, research interests, and contact links. Home replaces the standalone Contacts panel. Featured Research includes the Lake Champlain forecast and water-quality emulator publications, GeoS2Py, and the Sentinel-2 chlorophyll project. Hover or focus a card for its summary, then open Details for the full title, figure, keywords, and source. Phones show one expanded card at a time. GeoS2Py links to the public AGU abstract while the code is in development.
+
+`home.css` and `home.js` control the overview and featured cards. The cards reuse the records from Research and Projects.
 
 ## Projects panel
 
@@ -24,7 +26,7 @@ The current collection has 19 works. Each detail includes takeaways, keywords, s
 
 ## Current design
 
-- Home opens the short introduction. Four labeled controls follow the globe’s curve. About opens a rounded rectangular card with a soft green reflected edge.
+- Home opens the overview and featured work. Three labeled controls follow the globe’s curve. About opens a rounded rectangular card with a soft green reflected edge.
 - The About card contains a circular portrait, name centered over the candidate line, biography, four interest tags, and three degrees with university links. The two rows reveal once when About opens. Reduced-motion users see the content immediately.
 - Profile sizing: the portrait scales from 96 to 176 CSS pixels at the default font size. The interests and education rows each have 32 pixels of space above them. The layers icon centers vertically against the entire interests row, including wrapped tags.
 - The globe spins until interaction. Drag to explore and scroll or pinch for satellite detail. Clicking the right side resumes the current overview or pulls back from a close-up over the location being explored.

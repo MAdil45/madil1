@@ -1,6 +1,6 @@
 # Muhammad Adil’s personal website
 
-Open [index.html](index.html) to explore the globe and visit the About, Research, Projects, and Contacts sections. The site runs as static files and can be hosted on GitHub Pages. Regional and close-up imagery loads from public tile services.
+Open [index.html](index.html) to explore the globe and find contact links and featured work on Home, or visit About, Research, and Projects. The site runs as static files and can be hosted on GitHub Pages. Regional and close-up imagery loads from public tile services.
 
 ## Acknowledgments
 

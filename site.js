@@ -14,6 +14,7 @@ function showSection() {
     if (link.hash === '#' + next.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
+  main.classList.toggle('home-open', next.id === 'intro');
   main.classList.toggle('about-open', next.id === 'about');
   main.classList.toggle('research-open', next.id === 'research' || next.id === 'projects');
   currentPanel = next;

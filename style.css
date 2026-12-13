@@ -213,17 +213,6 @@ main { position: relative; }
   line-height: 1.4;
   margin: 1.65rem 0 .65rem;
 }
-.intro-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .55rem 1.4rem;
-  padding-left: 1.35em;
-  margin: 0;
-  max-width: 29rem;
-  font-size: clamp(.9rem, 1.2vw, 1.05rem);
-  line-height: 1.5;
-}
-.intro-list li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
 #about {
   max-width: 53rem;
   margin-inline: auto;
