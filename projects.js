@@ -36,7 +36,7 @@
   }
   function display(p, hasMatches) {
     selected = p;
-    for (const card of track.children) card.setAttribute('aria-pressed', String(card.dataset.project === p?.id));
+    for (const card of track.querySelectorAll('.project-card')) card.setAttribute('aria-pressed', String(card.dataset.project === p?.id));
     if (!p) {
       preview.innerHTML = '<div class="collection-empty"><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg><strong>' +
         (hasMatches ? 'Select a project to preview</strong><span>Choose a card for its summary, keywords, and links.</span>' :
@@ -54,6 +54,57 @@
     previous.disabled = track.scrollLeft < 2;
     next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
   }
+  const teasers = {
+    geos2py: 'Find Sentinel-2 imagery for a study area.',
+    sound: 'Control desktop audio and monitor levels.',
+    chla: 'Estimate chlorophyll-a from satellite reflectance.',
+    usage: 'Track usage limits and reset times.',
+    emulators: 'Approximate a water-system simulator.',
+    landsat: 'Map surface temperatures from Landsat imagery.',
+    energy: 'Forecast hourly electricity demand.',
+    diabetes: 'Model diabetes risk from clinical measurements.',
+    face: 'Track facial landmarks in live video.',
+    emoji: 'Predict an emoji from a sentence.'
+  };
+  function makeCard(p) {
+    const card = document.createElement('button');
+    card.className = 'project-card feature-card';
+    card.dataset.project = p.id;
+    card.setAttribute('aria-label', 'Preview ' + p.title);
+    card.setAttribute('aria-controls', 'project-preview');
+    const thumb = '<span class="project-thumb thumb-' + p.id + '">' +
+      (p.image ? '<img alt="" src="' + imagePath(p) + '">' : '<i aria-hidden="true">' + p.mark + '</i>') + '</span>';
+    card.innerHTML = '<span class="feature-front">' + thumb + '<strong>' + p.title + '</strong></span>' +
+      '<span class="feature-expanded">' + thumb + '<span class="feature-copy"><strong>' + p.title +
+      '</strong><span class="feature-teaser">' + teasers[p.id] + '</span><span class="feature-action">Details →</span></span></span>';
+    return card;
+  }
+  let pageSize = 0;
+  function groupCards() {
+    const size = track.clientWidth >= 580 ? 3 : track.clientWidth >= 440 ? 2 : 1;
+    if (size === pageSize || !track.clientWidth) return;
+    pageSize = size;
+    const cards = Array.from(track.querySelectorAll('.project-card'));
+    const pages = document.createDocumentFragment();
+    for (let i = 0; i < cards.length; i += size) {
+      const page = document.createElement('div');
+      page.className = size === 1 ? 'project-page single-card' : 'project-page';
+      page.append(...cards.slice(i, i + size));
+      pages.append(page);
+    }
+    track.replaceChildren(pages);
+  }
+  function highlight(card) {
+    track.querySelector('.highlighted')?.classList.remove('highlighted');
+    card?.classList.add('highlighted');
+  }
+  track.addEventListener('pointermove', event => {
+    const card = event.target.closest('.project-card');
+    if (event.pointerType !== 'touch' && card && !card.classList.contains('highlighted')) highlight(card);
+  });
+  track.addEventListener('pointerleave', () => highlight(null));
+  track.addEventListener('focusin', event => highlight(event.target.closest('.project-card')));
+  track.addEventListener('focusout', () => highlight(null));
   function filterCards() {
     for (const box of section.querySelectorAll('[data-filter]')) {
       const value = filters[box.dataset.filter];
@@ -63,9 +114,9 @@
     const matches = records.filter(p => p.title.toLowerCase().includes(query) && (filters.year === 'All' || String(p.year) === filters.year) &&
       (filters.category === 'All' || (labels[p.id] || []).includes(filters.category)));
     section.querySelector('#project-count').textContent = matches.length + (matches.length === 1 ? ' project' : ' projects');
-    track.innerHTML = matches.map(p => '<button class="project-card" data-project="' + p.id + '" aria-controls="project-preview"><span class="project-thumb thumb-' + p.id + '">' +
-      (p.image ? '<img alt="" src="' + imagePath(p) + '">' : '<i aria-hidden="true">' + p.mark + '</i>') + '</span><strong>' + p.title + '</strong><small>' +
-      (p.id === 'geos2py' ? p.kind : p.artifact) + '</small></button>').join('');
+    track.replaceChildren(...matches.map(makeCard));
+    pageSize = 0;
+    groupCards();
     track.scrollLeft = 0;
     display(matches.includes(selected) ? selected : null, matches.length > 0);
     arrows();
@@ -115,7 +166,7 @@
   previous.onclick = () => scrollCards(-1);
   next.onclick = () => scrollCards(1);
   track.addEventListener('scroll', arrows, {passive:true});
-  new ResizeObserver(arrows).observe(track);
+  new ResizeObserver(() => { groupCards(); arrows(); }).observe(track);
   track.addEventListener('click', e => {
     const card = e.target.closest('[data-project]');
     if (card) display(records.find(p => p.id === card.dataset.project), true);
@@ -125,7 +176,7 @@
       filters.year = filters.category = 'All';
       search.value = '';
       filterCards();
-      track.firstElementChild.focus();
+      track.querySelector('.project-card')?.focus();
     }
   });
   filterCards();
