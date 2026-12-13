@@ -13,6 +13,9 @@
   <link rel="stylesheet" href="research.css">
   <script defer src="design-concepts/research/records.js"></script>
   <script defer src="research.js"></script>
+  <link rel="stylesheet" href="projects.css">
+  <script defer src="design-concepts/projects/records.js"></script>
+  <script defer src="projects.js"></script>
   <script src="site.js" defer></script>
   <script src="globe.js" defer></script>
 </head>
@@ -117,12 +120,26 @@
       <section id="projects" aria-labelledby="projects-title">
         <p class="byline">Muhammad Adil</p>
         <h2 id="projects-title">Projects</h2>
-        <dl>
-          <dt>GeoS2Py</dt>
-          <dd>A Python tool for downloading Sentinel-2 imagery.</dd>
-          <dt>Geospatial scene rendering</dt>
-          <dd>Generating synthetic scenes from satellite imagery and weather data.</dd>
-        </dl>
+        <p class="collection-intro">Explore the tools I build to work with satellite imagery, forecast change, and solve everyday computing problems.</p>
+        <div class="collection-browser">
+          <div class="collection-bar">
+            <button id="project-filter-toggle" aria-expanded="false" aria-controls="project-filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg> Filters <span aria-hidden="true">⌄</span></button>
+            <span id="project-count" role="status"></span>
+            <div>
+              <button id="prev-projects" aria-label="Scroll to earlier cards" aria-controls="project-cards">←</button>
+              <button id="next-projects" aria-label="Scroll to later cards" aria-controls="project-cards">→</button>
+            </div>
+          </div>
+          <div id="project-filters" inert>
+            <div class="drawer-clip"><div class="drawer-surface">
+              <div class="collection-filter"><label for="project-search">Search</label><input id="project-search" type="search" placeholder="Search project titles" autocomplete="off"></div>
+              <div class="collection-filter" data-filter="year"></div>
+              <div class="collection-filter" data-filter="category"></div>
+            </div></div>
+          </div>
+          <div id="project-cards" aria-label="Project cards" role="group"></div>
+        </div>
+        <article id="project-preview" aria-label="Project preview"></article>
       </section>
       <section id="contacts" aria-labelledby="contacts-title">
         <p class="byline">Muhammad Adil</p>

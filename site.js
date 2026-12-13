@@ -15,7 +15,7 @@ function showSection() {
     else link.removeAttribute('aria-current');
   }
   main.classList.toggle('about-open', next.id === 'about');
-  main.classList.toggle('research-open', next.id === 'research');
+  main.classList.toggle('research-open', next.id === 'research' || next.id === 'projects');
   currentPanel = next;
 }
 
@@ -30,7 +30,7 @@ function clickSection(event) {
   event.preventDefault();
   navigate(link);
   if (link === homeLink) window.scrollTo(0, 0);
-  if (matchMedia('(max-width: 700px)').matches && (link === aboutLink || link.hash === '#research')) {
+  if (matchMedia('(max-width: 700px)').matches && (link === aboutLink || link.hash === '#research' || link.hash === '#projects')) {
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     currentPanel.scrollIntoView({behavior, block: 'start'});
   }

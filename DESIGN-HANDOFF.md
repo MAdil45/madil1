@@ -1,8 +1,16 @@
 # Website design handoff · December 12, 2026
 
-## Next session — Projects
+## Next session — Contacts
 
-Open `index.html#projects`. The current panel lists GeoS2Py and geospatial scene rendering. Start the next design session here, using publicly available project descriptions and assets. The website repository is [MAdil45/madil1](https://github.com/MAdil45/madil1).
+Open `index.html#contacts`. The current panel has a short invitation for research questions and collaborations and a link to Muhammad Adil’s University of Vermont email address. Start the next chat by reviewing this panel on desktop and mobile alongside About, Research, and Projects. The Contacts layout and any additional contact methods are still to be decided. The website repository is [MAdil45/madil1](https://github.com/MAdil45/madil1).
+
+## Projects panel
+
+Open `index.html#projects`. The carousel contains ten projects and starts with GeoS2Py. The Filters button reveals live title search, a year slider, and a category slider with icons. Opening it compacts the cards and detail preview. All three filters work together. Selecting a card shows its summary, keywords, available links, and an enlargable image when available.
+
+The AI Usage Widget card and detail view share the supplied app screenshot. GeoS2Py is in development and links only to public background material. Keep unpublished details and code private. Project years follow repository creation dates, except GeoS2Py, which uses the year of its public AGU abstract.
+
+`projects.js` and `projects.css` control the carousel, drawer, and preview. The collection and its local images live in `design-concepts/projects/records.js` and `design-concepts/projects/media/`. Chrome checks covered search, combined filters, empty results, card selection, and compact layouts at widths of 320, 390, 820, and 1440 pixels.
 
 ## Research panel
 
@@ -21,7 +29,7 @@ The current collection has 19 works. Each detail includes takeaways, keywords, s
 - Profile sizing: the portrait scales from 96 to 176 CSS pixels at the default font size. The interests and education rows each have 32 pixels of space above them. The layers icon centers vertically against the entire interests row, including wrapped tags.
 - The globe spins until interaction. Drag to explore and scroll or pinch for satellite detail. Clicking the right side resumes the current overview or pulls back from a close-up over the location being explored.
 
-About rises from below while Research slides in from the right. The incoming panel and globe scale together over 1.55 seconds. The map canvas keeps a stable resolution during the transition. Reduced-motion visitors see the destination directly.
+Home and About rise from below. Research and Projects slide in from the right as the desktop globe shrinks. The incoming panel and globe scale together over 1.55 seconds. The map canvas keeps a stable resolution during the transition. Reduced-motion visitors see the destination directly.
 
 ## Files and verification
 
